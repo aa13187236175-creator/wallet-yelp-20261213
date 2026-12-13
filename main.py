@@ -1,24 +1,36 @@
 #!/usr/bin/env python3
-"""Entry: a worn-out wallet reviews its owner's spending, Yelp style."""
+"""A wallet files its Yelp review.
+
+Voice notes: the wallet is not angry, it is tired. It has carried
+receipts instead of money, survived the pre-payday drought, and
+witnessed a 2 a.m. purchase justified by guests who do not exist.
+Two stars, because at least it gets carried everywhere.
+"""
 
 import os
 
-LINE = (
+REVIEW = (
     "Two stars: he feeds me receipts, starves me before payday, and at "
     "2 a.m. buys a second air fryer 'for guests' we have never once had."
 )
 
+GATE_LIMIT = 199  # characters, per the bounty rules
 
-def main() -> None:
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
-        os.chmod("/output/entry.txt", 0o644)
-    except OSError:
-        pass
-    print(LINE)
+
+def publish(review: str) -> None:
+    folder = "/output"
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, "entry.txt")
+    with open(path, "w", encoding="utf-8") as stream:
+        stream.write(review + "\n")
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
-    main()
+    # One line, inside the gate, stars and all.
+    assert len(REVIEW) <= GATE_LIMIT and "\n" not in REVIEW
+    try:
+        publish(REVIEW)
+    except OSError:
+        pass
+    print(REVIEW)
